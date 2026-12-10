@@ -1,4 +1,29 @@
-# PhishTrace — Email Forensics & Phishing Analysis
+# PhishTrace — Offline Email Triage
+
+`BLUE TEAM / EMAIL SECURITY / PYTHON`
+
+PhishTrace combines an original phishing case study with a dependency-free offline email triage CLI. It extracts reviewable evidence without opening links, contacting reputation services, executing attachments or assigning a phishing verdict.
+
+## Quick start
+
+Python 3.9+; no third-party dependencies.
+
+```bash
+python triage_email.py examples/synthetic.eml
+python -m unittest -v
+```
+
+Use synthetic or explicitly authorized evidence. JSON output contains defanged sender and URL hostnames, reported authentication outcomes (not independently verified), attachment sizes and SHA-256 hashes, and review notes. It deliberately omits raw email body, addresses, URL paths and query parameters, and attachment filenames. Output may still contain sensitive hostnames or hashes; review before sharing.
+
+## Investigation boundaries
+
+- SPF none is not SPF fail. Authentication-Results headers may be forged; establish trusted gateway provenance separately.
+- A sender-domain mismatch is a lead, not proof of phishing. Exact domain comparison is not organizational-domain alignment.
+- Link extraction is limited to HTTP(S) text and selected HTML attributes; nested message/container attachments and all obfuscation methods are not comprehensively analyzed.
+- SHA-256 identifies bytes, not maliciousness. No live enrichment, attachment detonation, or automated blocking occurs.
+- Maximum input size: 5 MiB. Process untrusted email in an approved isolated environment.
+
+## Original investigation
 
 `BLUE TEAM / EMAIL SECURITY / THREAT INVESTIGATION`
 

@@ -1,0 +1,9 @@
+From: Test Sender <sender@example.test>
+Reply-To: reply@other.test
+To: analyst@example.test
+Subject: Synthetic email triage example
+Authentication-Results: mx.example.test; spf=none; dkim=fail; dmarc=none
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+This is a fictional test email. See https://example.test/demo.
